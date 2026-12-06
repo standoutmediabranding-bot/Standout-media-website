@@ -51,3 +51,10 @@
   .why-card-title { text-wrap: balance; }
 }
 @media (max-width: 600px) { .why-card { padding: 44px 30px; } .why-card-title { font-size: 27px; } }
+
+/* phones and tablets: logo, WhatsApp button and menu button share one height (44px) */
+@media (max-width: 900px) {
+  .nav-logo img { height: 30.8px; padding: 5px 9px; border-width: 2px; box-sizing: content-box; }   /* 30 + 10 + 4 = 44 */
+  .nav-whatsapp { height: 44px; padding: 0 16px; box-sizing: border-box; justify-content: center; }
+  .nav-hamburger { width: 44px; height: 44px; padding: 0; box-sizing: border-box; align-items: center; justify-content: center; border: 1px solid rgba(255,255,255,.22); border-radius: 4px; }
+}
