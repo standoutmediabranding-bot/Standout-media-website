@@ -366,21 +366,16 @@
       border-bottom: 1px solid rgba(255,255,255,0.06);
       padding: 14px 0;
     }
-    .svc-nav-track {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    @media (max-width: 760px) {
-      .svc-nav-track {
-        flex-wrap: nowrap;
-        overflow-x: auto;
-        justify-content: flex-start;
-        -ms-overflow-style: none;
-        scrollbar-width: none;
-      }
-      .svc-nav-track::-webkit-scrollbar { display: none; }
+    /* the pills glide across in a loop; hover or focus pauses them so they are easy to click */
+    #svc-nav .container { overflow: hidden; -webkit-mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+    .svc-nav-track { display: flex; width: max-content; animation: svc-glide 32s linear infinite; }
+    .svc-nav-group { display: flex; gap: 10px; padding-right: 10px; flex-shrink: 0; }
+    .svc-nav-track:hover, .svc-nav-track:focus-within { animation-play-state: paused; }
+    @keyframes svc-glide { to { transform: translateX(calc(-1 * var(--gw, 50%))); } }
+    @media (prefers-reduced-motion: reduce) {
+      .svc-nav-track { animation: none; width: auto; flex-wrap: wrap; justify-content: center; }
+      .svc-nav-group[aria-hidden="true"] { display: none; }
+      #svc-nav .container { -webkit-mask: none; mask: none; }
     }
     .svc-nav-pill {
       flex-shrink: 0;
@@ -1355,25 +1350,39 @@
   });
 
   // ---- Sticky services nav: active state on scroll ----
-  const pills = document.querySelectorAll('.svc-nav-pill');
-  const spyTargets = document.querySelectorAll('[data-spy]');
-  if (pills.length) pills[0].classList.add('active');
-  const spyObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        const id = entry.target.id;
-        pills.forEach(p => p.classList.toggle('active', p.getAttribute('href') === '#' + id));
+  const navTrack = document.querySelector('.svc-nav-track');
+  if (navTrack) {
+    const group = document.createElement('div'); group.className = 'svc-nav-group';
+    Array.from(navTrack.children).forEach(p => group.appendChild(p));
+    navTrack.appendChild(group);
+    const fit = () => {
+      navTrack.querySelectorAll('[aria-hidden="true"]').forEach(n => n.remove());
+      const gw = group.getBoundingClientRect().width, need = Math.ceil(navTrack.parentElement.clientWidth / gw) + 1;
+      for (let i = 0; i < need; i++) {
+        const copy = group.cloneNode(true); copy.setAttribute('aria-hidden', 'true');
+        copy.querySelectorAll('a').forEach(a => a.setAttribute('tabindex', '-1'));
+        navTrack.appendChild(copy);
       }
-    });
+      navTrack.style.setProperty('--gw', gw + 'px');
+      navTrack.style.animationDuration = Math.max(18, gw / 38) + 's';
+    };
+    fit();
+    let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(fit, 200); });
+  }
+  const allPills = () => document.querySelectorAll('.svc-nav-pill');   // live list: includes the looping copies
+  const spyTargets = document.querySelectorAll('[data-spy]');
+  let activeHref = '#s-branding';
+  const paint = () => allPills().forEach(p => p.classList.toggle('active', p.getAttribute('href') === activeHref));
+  paint();
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => { if (entry.isIntersecting) { activeHref = '#' + entry.target.id; paint(); } });
   }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
   spyTargets.forEach(t => spyObserver.observe(t));
 
   // ---- Pill click: set active immediately ----
-  pills.forEach(p => {
-    p.addEventListener('click', () => {
-      pills.forEach(x => x.classList.remove('active'));
-      p.classList.add('active');
-    });
+  document.querySelector('.svc-nav-track').addEventListener('click', (e) => {
+    const p = e.target.closest('.svc-nav-pill');
+    if (p) { activeHref = p.getAttribute('href'); paint(); }
   });
 </script>
 <script src="nav.js"></script>
