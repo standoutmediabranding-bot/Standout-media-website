@@ -1,0 +1,23 @@
+# big / unrelated folders
+Portfolio asset/
+tamil-sample/
+akp-dental/
+moodboard/
+editing/
+deploy/
+.claude/
+node_modules/
+
+# old backups and unused drafts
+*.backup-*.html
+services.before-numbers.html
+add-work.html
+work.html
+work.css
+work.js
+work-data.js
+CLAUDE.md.txt
+grid-*.jpg
+client-cheroot.jpg.jpg
+clients/*.old.webp
+clients/divya-profile.webp

@@ -1,0 +1,47 @@
+/* Micro animations (portfolio page). All of it switches off for people who prefer reduced motion. */
+
+/* scroll progress bar */
+#m-progress { position: fixed; top: 0; left: 0; right: 0; height: 3px; z-index: 10000; transform-origin: 0 50%; transform: scaleX(0);
+  background: linear-gradient(90deg, var(--green), var(--electric)); pointer-events: none; }
+
+/* hero headline: words rise in one by one */
+.m-w { display: inline-block; opacity: 0; transform: translateY(0.5em); animation: m-rise .9s var(--ease-out) forwards; animation-delay: calc(var(--i) * 70ms + 150ms); }
+@keyframes m-rise { to { opacity: 1; transform: none; } }
+
+/* staggered entrance for tiles, cards and the profile screenshot */
+.m-ready .cl-stat, .m-ready .cl-card, .m-ready .cl-profile { opacity: 0; transform: translateY(28px);
+  transition: opacity .7s var(--ease-out) var(--d, 0s), transform .7s var(--ease-out) var(--d, 0s); }
+.m-ready .m-on .cl-stat, .m-ready .m-on .cl-card, .m-ready .m-on .cl-profile { opacity: 1; transform: none; }
+
+/* stat tiles react to the pointer */
+.cl-stat { transition: transform .35s var(--ease-out), box-shadow .35s; }
+.m-on .cl-stat:hover { transform: translateY(-6px) scale(1.015); box-shadow: 0 24px 44px -22px rgba(39,251,107,.55); }
+.cl-stat::after { animation: m-breathe 5s ease-in-out infinite; }
+@keyframes m-breathe { 50% { transform: scale(1.35); opacity: .75; } }
+
+/* profile screenshot: slow zoom */
+.cl-profile img { transition: transform 1.2s var(--ease-out); }
+.cl-profile:hover img { transform: scale(1.04); }
+
+/* video frames: tilt (set from JS), glow and a pulsing play button */
+.cl-thumb { transform-style: preserve-3d; will-change: transform; }
+.cl-card:hover .cl-thumb { box-shadow: 0 28px 54px -26px rgba(39,251,107,.45); }
+.cl-play::after { content: ''; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--electric); opacity: 0; }
+.cl-card:hover .cl-play::after { animation: m-ring 1.2s ease-out infinite; }
+@keyframes m-ring { from { transform: scale(1); opacity: .8; } to { transform: scale(1.9); opacity: 0; } }
+
+/* buttons */
+.btn { position: relative; }
+.btn:active { transform: scale(.97) !important; }
+.btn svg:last-child { transition: transform .3s var(--ease-out); }
+.btn:hover svg:last-child { transform: translateX(5px); }
+
+/* hero picture drifts slowly while scrolling (set from JS) */
+.port-hero-right img { will-change: transform; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m-w { opacity: 1; transform: none; animation: none; }
+  .m-ready .cl-stat, .m-ready .cl-card, .m-ready .cl-profile { opacity: 1; transform: none; transition: none; }
+  .cl-stat::after, .cl-card:hover .cl-play::after { animation: none; }
+  #m-progress { display: none; }
+}

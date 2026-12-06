@@ -1,0 +1,121 @@
+/* Home hero text: one flowing statement, a big payoff word, and a grouped pull quote (instead of stacked lines). */
+#hero .hero-left { max-width: min(640px, 52vw); }
+
+#hero .hero-label { margin-bottom: 26px; }
+
+#hero .hero-headline {
+  font-size: 42px;
+  line-height: 1.05;
+  margin-bottom: 30px;
+}
+/* the first three lines now read as one sentence */
+#hero .hero-headline .line { display: inline; }
+#hero .hero-headline .italic-line { font-weight: 400; color: rgba(255,255,255,0.55); }
+/* the payoff */
+#hero .hero-headline .climax-line {
+  display: block;
+  width: fit-content;
+  margin-top: 14px;
+  font-size: 68px;
+  line-height: 1;
+  padding-bottom: 6px;
+}
+
+/* the three supporting lines become one quote block with a green rule */
+#hero .hero-sub {
+  gap: 8px;
+  max-width: 520px;
+  padding-left: 22px;
+  border-left: 3px solid var(--electric);
+  margin-bottom: 40px;
+}
+#hero .hero-sub-line1, #hero .hero-sub-line3 { font-size: 16px; color: rgba(255,255,255,0.6); }
+#hero .hero-sub-line2 { font-size: 26px; line-height: 1.2; letter-spacing: -0.01em; }
+
+@media (max-width: 900px) {
+  #hero .hero-left { max-width: 100%; }
+  #hero .hero-headline { font-size: clamp(28px, 7vw, 40px); }
+  #hero .hero-headline .climax-line { font-size: clamp(40px, 12.5vw, 64px); }
+  #hero .hero-sub { padding-left: 16px; }
+  #hero .hero-sub-line2 { font-size: 22px; }
+}
+
+/* "The Founder Blind Spot" heading: a quiet first sentence, then the bold point, balanced so no single word is left alone */
+#problem .problem-headline { font-size: clamp(34px, 3.6vw, 54px); line-height: 1.12; font-weight: 700; margin: 18px 0 28px; max-width: 14em; }
+#problem .pb-a { display: block; margin-bottom: 10px; color: rgba(0,0,0,0.42); font-weight: 500; }
+#problem .pb-b { display: block; text-wrap: balance; }
+
+/* Blind Spot heading v4: full-width, two clean lines above the grid */
+#problem .problem-head { margin-bottom: clamp(40px, 5vw, 72px); }
+#problem .problem-headline { font-size: clamp(32px, 3.7vw, 62px); line-height: 1.12; font-weight: 600; letter-spacing: -0.025em !important; max-width: none; margin: 22px 0 0; color: #0A0A0A; }
+#problem .pb-a, #problem .pb-b { display: block; }
+#problem .pb-a { color: rgba(10,10,10,0.38); font-weight: 500; }
+#problem .pb-b em { font-style: italic; color: var(--green); }
+@media (max-width: 900px) { #problem .problem-headline { font-size: clamp(32px, 9vw, 46px); } }
+
+/* Blind Spot: readable label, description lines up with the first list item */
+#problem .label { color: var(--green); font-weight: 700; }
+#problem .problem-grid { align-items: start; }
+#problem .problem-left { padding-top: 29px; }
+#problem .problem-body { margin-top: 0; }
+@media (max-width: 900px) { #problem .problem-left { padding-top: 0; } }
+
+/* "Numbers don't lie. Neither do our clients." on two clean lines */
+#results .results-headline { max-width: none; font-size: clamp(32px, 3.7vw, 62px); line-height: 1.12; font-weight: 600; margin-top: 22px; }
+#results .results-headline em { font-style: italic; }
+#results .results-header { margin-bottom: clamp(40px, 5vw, 64px); }
+
+/* Results: three headline numbers */
+#results .stats-3 { grid-template-columns: repeat(3, 1fr); margin-bottom: 20px; }
+#results .stats-3 .stat-card { padding: 56px 44px; }
+#results .stats-3 .stat-number { font-size: clamp(54px, 6.4vw, 104px); margin-bottom: 16px; }
+#results .stats-3 .stat-label { font-size: 18px; color: rgba(255,255,255,0.7); }
+#results .stats-note { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: rgba(0,0,0,0.5); margin-bottom: 64px; }
+@media (max-width: 900px) { #results .stats-3 { grid-template-columns: 1fr; } }
+
+/* "Proof, not promises." on one line */
+#portfolio-preview .portfolio-headline, .portfolio-headline { max-width: none; white-space: nowrap; font-size: clamp(32px, 3.7vw, 62px); line-height: 1.12; font-weight: 600; margin-top: 22px; }
+.portfolio-headline em { font-style: italic; }
+@media (max-width: 520px) { .portfolio-headline { white-space: normal; } }
+
+/* "Don't take our word. Take theirs." on two clean lines */
+.testi-headline { max-width: none; font-size: clamp(32px, 3.7vw, 62px); line-height: 1.12; font-weight: 600; margin-top: 22px; }
+.testi-headline em { font-style: italic; }
+
+/* Final CTA headline: short, centered, three balanced lines */
+#final-cta .final-headline { font-size: clamp(44px, 5.5vw, 84px); line-height: 1.05; max-width: none; margin-bottom: 28px; }
+#final-cta .final-headline .fh-a { display: block; }
+#final-cta .final-headline em { display: block; margin-top: 10px; }
+#final-cta .final-sub { max-width: 460px; }
+@media (max-width: 520px) { #final-cta .final-headline { font-size: clamp(30px, 9vw, 40px); } }
+
+/* Hero picture: the glowing figure sits on the golden ratio (about 71% across, balancing the text on the left) */
+@media (min-width: 901px) { #hero .hero-img-panel { width: 58%; } }
+
+/* "We make you impossible to ignore." on two lines */
+.wwd-headline { max-width: none; font-size: clamp(32px, 3.7vw, 62px); line-height: 1.12; font-weight: 600; margin-top: 22px; }
+.wwd-headline em { font-style: italic; }
+@media (min-width: 901px) { .wwd-headline { white-space: nowrap; } }
+@media (min-width: 901px) { .why-headline { white-space: nowrap; max-width: none; } }
+
+/* Results labels: highlighted chips with a small icon (views, followers, leads) */
+#results .stats-3 .stat-label, #ab-results .stats-3 .stat-label {
+  display: inline-flex; align-items: center; gap: 10px; padding: 9px 18px 9px 12px; border-radius: 999px;
+  font-size: 17px; font-weight: 600; letter-spacing: .01em; color: #fff;
+  background: rgba(39,251,107,.12); border: 1px solid rgba(39,251,107,.35);
+}
+#results .stats-3 .stat-label::before, #ab-results .stats-3 .stat-label::before {
+  content: ''; width: 20px; height: 20px; flex: none; background: var(--electric);
+  -webkit-mask: var(--ic) center / contain no-repeat; mask: var(--ic) center / contain no-repeat;
+}
+.stats-3 .stat-card:nth-child(1) .stat-label { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M1 12s4-8 11-8 11 8 11 8-4 8-11 8S1 12 1 12z'/%3E%3Ccircle cx='12' cy='12' r='3'/%3E%3C/svg%3E"); }
+.stats-3 .stat-card:nth-child(2) .stat-label { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2'/%3E%3Ccircle cx='9' cy='7' r='4'/%3E%3Cpath d='M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75'/%3E%3C/svg%3E"); }
+.stats-3 .stat-card:nth-child(3) .stat-label { --ic: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3Cpath d='M8 9h8M8 13h5'/%3E%3C/svg%3E"); }
+.stats-3 .stat-card:hover .stat-label { background: rgba(39,251,107,.2); }
+
+/* Mobile hero: stack text first, then the picture full width (the flex row was squeezing the picture to a sliver) */
+@media (max-width: 900px) {
+  #hero { flex-direction: column; align-items: stretch; height: auto; min-height: 100vh; justify-content: center; }
+  #hero .hero-img-panel { order: 2; width: 100%; flex: none; margin-top: 36px; }
+  #hero .container { order: 1; width: 100%; }
+}

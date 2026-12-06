@@ -1,0 +1,22 @@
+/* Headline spacing used on every page: slightly looser letters, a little more space between words. */
+.display,
+[class*="-headline"] { letter-spacing: -0.015em !important; word-spacing: 0.08em; }
+
+/* Navbar logo: same file, size and shape as the editing portfolio */
+.nav-logo { gap: 12px; }
+.nav-logo img { height: 34px; width: auto; padding: 5px 9px; background: #fff; border-radius: 12px; box-sizing: content-box; display: block; object-fit: contain; }
+.nav-logo-text { line-height: 1; display: block; }
+@media (max-width: 420px) { .nav-logo-text { font-size: 14px; letter-spacing: .1em; } .nav-logo { gap: 9px; } }
+
+/* Soft green stroke around the logo badge */
+.nav-logo img, .sm-foot-brand img { border: 2px solid #77b393; }
+
+/* One headline system for every page: same weight, same rhythm, same size for section headings */
+.display, [class*="-headline"] { font-weight: 600 !important; line-height: 1.12; }
+h2[class*="-headline"] { font-size: clamp(32px, 3.7vw, 62px); }
+h2[class*="-headline"] em { font-style: italic; font-weight: 600 !important; }
+
+/* Page titles (top of each page) and the closing call-to-action keep the original bold weight */
+h1[class*="-headline"], h2.final-headline, h2.final-headline em { font-weight: 700 !important; }
+.hero-headline .italic-line { font-weight: 400 !important; }
+h2.final-headline { font-size: clamp(44px, 5.5vw, 84px); line-height: 1.05; }

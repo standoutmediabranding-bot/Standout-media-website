@@ -1,0 +1,53 @@
+/* "Three steps" as neon cards, each with a small animated visual (same style as the editing portfolio) */
+#how .steps { gap: 20px; }
+#how .step { position: relative; overflow: hidden; padding: 26px 26px 32px; border-radius: 26px; border: 1px solid #262c28;
+  background: radial-gradient(120% 90% at 100% 0%, rgba(39,251,107,.12), transparent 55%), #141816; box-shadow: 0 30px 70px -40px rgba(0,0,0,.9);
+  transition: transform .4s cubic-bezier(.2,.7,.2,1), border-color .4s, box-shadow .4s; }
+#how .step:hover { transform: translateY(-8px); border-color: var(--electric); box-shadow: 0 30px 60px -30px rgba(39,251,107,.5); }
+#how .step > * { position: relative; z-index: 1; }
+#how .step-no { position: absolute; top: 38px; left: 40px; z-index: 3; font-family: ui-monospace, Menlo, monospace; font-size: 12px; letter-spacing: .12em; color: #27fb6b;
+  background: rgba(39,251,107,.12); border: 1px solid rgba(39,251,107,.3); padding: 3px 8px; border-radius: 999px; line-height: 1.2; }
+#how .step-art { height: 150px; margin-bottom: 24px; border-radius: 18px; border: 1px solid #232924; display: grid; place-items: center; overflow: hidden;
+  background: linear-gradient(rgba(39,251,107,.07) 1px, transparent 1px) 0 0 / 100% 22px, linear-gradient(90deg, rgba(39,251,107,.07) 1px, transparent 1px) 0 0 / 22px 100%, #0c0f0d; }
+#how .step-title { font-size: 30px; font-weight: 600; letter-spacing: -0.01em; word-spacing: 0.06em; color: #fff; margin-bottom: 12px; }
+#how .step-sub { font-size: 11px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--electric); margin-bottom: 10px; display: block; }
+#how .step-body { color: #a4aaa6; font-size: 16px; line-height: 1.6; }
+
+/* 01 audit: a scan line sweeps rows, a few get flagged */
+.sa-audit { width: 100%; height: 100%; }
+.sa-audit .row { fill: #1f2522; }
+.sa-audit .hit { fill: #27fb6b; opacity: .0; animation: sa-hit 5s ease-in-out infinite; }
+.sa-audit .h2 { animation-delay: .9s; } .sa-audit .h3 { animation-delay: 1.8s; }
+.sa-audit .scan { fill: rgba(39,251,107,.18); stroke: #27fb6b; stroke-width: 1.5; animation: sa-scan 5s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(39,251,107,.7)); }
+@keyframes sa-scan { 0% { transform: translateY(0); } 60%, 100% { transform: translateY(78px); } }
+@keyframes sa-hit { 0%, 15% { opacity: 0; } 35%, 100% { opacity: 1; } }
+/* 02 build: blocks stack up */
+.sa-build { display: flex; align-items: flex-end; gap: 10px; height: 92px; }
+.sa-build i { display: block; width: 36px; border-radius: 10px; transform-origin: bottom; animation: sa-rise 5s ease-in-out infinite; }
+.sa-build i:nth-child(1) { height: 36px; background: #0B7443; }
+.sa-build i:nth-child(2) { height: 60px; background: #fff; animation-delay: .25s; }
+.sa-build i:nth-child(3) { height: 48px; background: #1f2522; border: 1px solid #3a413d; animation-delay: .5s; }
+.sa-build i:nth-child(4) { height: 92px; background: #27fb6b; animation-delay: .75s; box-shadow: 0 0 18px rgba(39,251,107,.5); }
+@keyframes sa-rise { 0% { transform: scaleY(.15); opacity: .3; } 35%, 85% { transform: scaleY(1); opacity: 1; } 100% { transform: scaleY(.15); opacity: .3; } }
+/* 03 grow: line climbs with a glowing dot */
+.sa-grow { width: 100%; height: 100%; }
+.sa-grow .ln { stroke-dasharray: 1; stroke-dashoffset: 1; animation: sa-draw 5s ease-in-out infinite; filter: drop-shadow(0 0 6px rgba(39,251,107,.7)); }
+.sa-grow .area { opacity: 0; animation: sa-fade 5s ease-in-out infinite; }
+.sa-grow .dt { opacity: 0; animation: sa-dot 5s ease-in-out infinite; filter: drop-shadow(0 0 8px #27fb6b); }
+@keyframes sa-draw { 0% { stroke-dashoffset: 1; } 55%, 100% { stroke-dashoffset: 0; } }
+@keyframes sa-fade { 0%, 20% { opacity: 0; } 60%, 100% { opacity: 1; } }
+@keyframes sa-dot { 0%, 52% { opacity: 0; } 62%, 100% { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .sa-audit .scan, .sa-audit .hit, .sa-build i, .sa-grow .ln, .sa-grow .area, .sa-grow .dt { animation: none !important; stroke-dashoffset: 0 !important; opacity: 1 !important; transform: none !important; } }
+@media (max-width: 768px) { #how .step-no { left: 36px; } }
+
+/* "Three steps. One transformation." on two clean lines */
+#how .how-header { margin-bottom: clamp(40px, 5vw, 64px); }
+#how .how-headline { max-width: none; font-size: clamp(32px, 3.7vw, 62px); line-height: 1.12; font-weight: 600; margin-top: 22px; }
+#how .how-headline em { display: inline; font-style: italic; }
+
+/* picture cards: real images instead of the drawn visuals */
+#how .step-art { height: auto; aspect-ratio: 16 / 9; display: block; background: #0c0f0d; position: relative; }
+#how .step-art img { width: 100%; height: 100%; object-fit: cover; display: block; transition: scale .8s var(--ease-out); }
+#how .step:hover .step-art img { scale: 1.06; }
+#how .step-no { background: rgba(10,10,10,.85); backdrop-filter: blur(6px); top: 46px; left: 48px; }
+@media (max-width: 768px) { #how .step-no { top: 42px; left: 44px; } }

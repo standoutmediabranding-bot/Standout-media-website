@@ -1,0 +1,33 @@
+/* Footer ported from the editing portfolio (green glow, moving grid, outlined STANDOUT wordmark). */
+#footer.sm-foot { position: relative; overflow: hidden; background: #050806; border-top: 0; padding: 70px 0 0; color: #fff; }
+#footer.sm-foot::before { content: ''; position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(55% 70% at 12% 0%, rgba(39,251,107,.24), transparent 62%), radial-gradient(60% 80% at 96% 100%, rgba(11,116,67,.7), transparent 66%), radial-gradient(40% 55% at 50% 112%, rgba(39,251,107,.3), transparent); }
+#footer.sm-foot::after { content: ''; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: linear-gradient(90deg, transparent, #27fb6b, transparent); opacity: .8; }
+
+.sm-foot .sm-wrap { position: relative; z-index: 2; max-width: 1280px; margin: 0 auto; padding: 0 48px; }
+.sm-foot-in { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 40px; }
+.sm-foot-brand { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.sm-foot-brand img { height: 46px; width: auto; padding: 5px 9px; background: #fff; border-radius: 12px; box-sizing: content-box; display: block; }
+.sm-foot-brand span { font-family: var(--font-display); font-size: 18px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: #fff; line-height: 1; white-space: nowrap; }
+.sm-foot p { color: #a4aaa6; font-size: 14px; max-width: 34ch; margin-top: 14px; line-height: 1.6; }
+.sm-foot h4 { font-size: 13px; font-weight: 600; margin-bottom: 14px; color: #fff; }
+.sm-foot ul { list-style: none; display: grid; gap: 10px; font-size: 14px; color: #a4aaa6; }
+.sm-foot ul a { display: inline-block; transition: transform .25s, color .25s; }
+.sm-foot ul a:hover { color: var(--electric); transform: translateX(6px); }
+.sm-foot .sm-copy { margin-top: 56px; padding-top: 28px; font-size: 14px; color: #a4aaa6; border-top: 1px solid rgba(39,251,107,.18); }
+
+.sm-fgrid { position: absolute; left: -20%; right: -20%; bottom: 0; height: 55%; transform: perspective(500px) rotateX(64deg); transform-origin: 50% 100%; pointer-events: none;
+  background: linear-gradient(rgba(39,251,107,.34) 2px, transparent 2px) 0 0 / 100% 56px, linear-gradient(90deg, rgba(39,251,107,.26) 2px, transparent 2px) 0 0 / 76px 100%;
+  -webkit-mask: linear-gradient(transparent, #000 80%); mask: linear-gradient(transparent, #000 80%); opacity: .4;
+  animation: sm-fgridrun 14s linear infinite; will-change: background-position; backface-visibility: hidden; }
+@keyframes sm-fgridrun { to { background-position: 0 56px, 0 0; } }
+
+.sm-foot-mark { position: relative; z-index: 1; margin: 34px 0 -.1em; text-align: center; white-space: nowrap; overflow: hidden; user-select: none;
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(64px, 17.5vw, 270px); letter-spacing: -.06em; line-height: .82;
+  color: transparent; -webkit-text-stroke: 1px rgba(39,251,107,.4);
+  background: linear-gradient(180deg, rgba(39,251,107,.55), rgba(39,251,107,0) 78%); -webkit-background-clip: text; background-clip: text; }
+
+@media (max-width: 768px) { .sm-foot .sm-wrap { padding: 0 20px; } }
+@media (max-width: 700px) { .sm-foot-in { grid-template-columns: 1fr 1fr; } .sm-foot-in > div:first-child { grid-column: span 2; } .sm-foot-mark { font-size: 17vw; } }
+@media (max-width: 420px) { .sm-foot-brand span { font-size: 14px; letter-spacing: .1em; } }
+@media (prefers-reduced-motion: reduce) { .sm-fgrid { animation: none; } }

@@ -1,0 +1,1365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Services — Standout Media</title>
+  <meta name="description" content="Six services to make founders impossible to ignore. Personal branding, performance marketing, social media, video editing, web design and SEO." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet" />
+
+  <style>
+    /* =============================================
+       DESIGN TOKENS
+    ============================================= */
+    :root {
+      --black: #0A0A0A;
+      --white: #FFFFFF;
+      --off-white: #F5F5F5;
+      --green: #0B7443;
+      --electric: #27fb6b;
+      --gray-dim: rgba(255,255,255,0.08);
+      --gray-mid: rgba(255,255,255,0.5);
+      --font-display: 'Clash Display', sans-serif;
+      --font-body: 'Inter', sans-serif;
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* =============================================
+       RESET & BASE
+    ============================================= */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: var(--font-body);
+      background: var(--black);
+      color: var(--white);
+      overflow-x: hidden;
+      cursor: none;
+    }
+    img { display: block; max-width: 100%; }
+    a { text-decoration: none; color: inherit; }
+    ul { list-style: none; }
+
+    /* =============================================
+       CUSTOM CURSOR
+    ============================================= */
+    #cursor-ring {
+      position: fixed;
+      top: 0; left: 0;
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.7);
+      pointer-events: none;
+      z-index: 9998;
+      transform: translate(-50%, -50%);
+      transition: border-color 0.2s, transform 0.08s;
+      mix-blend-mode: difference;
+    }
+    body.cursor-green #cursor-ring { border-color: var(--electric); }
+
+    /* =============================================
+       NOISE TEXTURE OVERLAY
+    ============================================= */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='1'/%3E%3C/svg%3E");
+      opacity: 0.025;
+      pointer-events: none;
+      z-index: 9997;
+    }
+
+    /* =============================================
+       TYPOGRAPHY UTILITIES
+    ============================================= */
+    .label {
+      font-family: var(--font-body);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--electric);
+    }
+    .label.dark { color: var(--green); }
+    .display {
+      font-family: var(--font-display);
+      letter-spacing: -0.03em;
+      line-height: 1.0;
+    }
+    .display em {
+      font-style: italic;
+      color: var(--electric);
+    }
+    .display.on-light em { color: var(--green); }
+    .body-text {
+      font-family: var(--font-body);
+      font-size: 17px;
+      line-height: 1.7;
+      color: rgba(255,255,255,0.65);
+    }
+    .body-text.dark { color: rgba(0,0,0,0.6); }
+
+    /* Headline micro-elements (boxed / pill / circled words) */
+    .hl-box {
+      display: inline-block;
+      border: 2px solid var(--electric);
+      border-radius: 6px;
+      padding: 0 10px;
+    }
+    .hl-pill {
+      display: inline-block;
+      background: var(--electric);
+      color: var(--black);
+      border-radius: 999px;
+      padding: 0 16px;
+      font-style: normal;
+    }
+    .hl-circle { position: relative; display: inline-block; }
+    .hl-circle::after {
+      content: '';
+      position: absolute;
+      inset: -6px -14px;
+      border: 2px solid var(--electric);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    /* =============================================
+       BUTTONS
+    ============================================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--font-body);
+      font-size: 14px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 16px 32px;
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.25s var(--ease-out);
+      border: none;
+      white-space: nowrap;
+    }
+    .btn-primary { background: var(--green); color: var(--white); }
+    .btn-primary:hover { background: #0d8f51; transform: translateY(-2px); }
+    .btn-outline {
+      background: transparent;
+      color: var(--electric);
+      border: 1.5px solid var(--electric);
+    }
+    .btn-outline:hover { background: rgba(39,251,107,0.06); transform: translateY(-2px); }
+    .btn-outline.on-light { color: var(--green); border-color: var(--green); }
+    .btn-outline.on-light:hover { background: rgba(11,116,67,0.06); }
+    .btn svg { flex-shrink: 0; }
+
+    /* =============================================
+       LAYOUT HELPERS
+    ============================================= */
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+    @media (max-width: 768px) { .container { padding: 0 20px; } }
+    section { position: relative; overflow: hidden; }
+    .section-pad { padding: 120px 0; }
+    @media (max-width: 768px) { .section-pad { padding: 72px 0; } }
+
+    /* Animate on scroll */
+    .reveal {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: opacity 0.8s var(--ease-out), transform 0.8s var(--ease-out);
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+    .reveal-delay-1 { transition-delay: 0.1s; }
+    .reveal-delay-2 { transition-delay: 0.2s; }
+    .reveal-delay-3 { transition-delay: 0.3s; }
+    .reveal-delay-4 { transition-delay: 0.4s; }
+
+    /* =============================================
+       NAVBAR
+    ============================================= */
+    #navbar {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      padding: 24px 0;
+      transition: background 0.4s, padding 0.3s, box-shadow 0.3s;
+    }
+    #navbar .container {
+      max-width: none;
+      width: 100%;
+      margin: 0;
+      padding: 0 48px 0 24px;
+    }
+    #navbar.scrolled {
+      background: rgba(10,10,10,0.95);
+      backdrop-filter: blur(16px);
+      padding: 16px 0;
+      box-shadow: 0 1px 0 rgba(255,255,255,0.06);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+    .nav-logo { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-logo img { height: 36px; width: auto; border-radius: 8px; }
+    .nav-logo-text {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .nav-links { display: flex; align-items: center; gap: 36px; }
+    .nav-links a {
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--white); }
+    .nav-links a.active { color: var(--electric); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+    .nav-whatsapp {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--green);
+      color: var(--white);
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 10px 20px;
+      border-radius: 4px;
+      transition: background 0.2s, transform 0.2s;
+    }
+    .nav-whatsapp:hover { background: #0d8f51; transform: translateY(-1px); }
+    .nav-hamburger { display: none; flex-direction: column; gap: 5px; cursor: pointer; padding: 4px; }
+    .nav-hamburger span {
+      display: block;
+      width: 24px; height: 2px;
+      background: var(--white);
+      border-radius: 2px;
+      transition: all 0.3s;
+    }
+    @media (max-width: 900px) {
+      .nav-links { display: none; }
+      .nav-hamburger { display: flex; }
+    }
+    @media (max-width: 600px) {
+      .nav-whatsapp span { display: none; }
+    }
+
+    /* =============================================
+       SERVICES HERO (DARK)
+    ============================================= */
+    #svc-hero {
+      background: var(--black);
+      min-height: 100vh;
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .svc-hero-left {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 120px 64px 90px 48px;
+    }
+    .svc-hero-right {
+      position: relative;
+      overflow: hidden;
+    }
+    .svc-hero-right img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    /* Left-to-right fade into the text side + bottom fade into the next section */
+    .svc-hero-right::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(to right, var(--black) 0%, rgba(10,10,10,0) 45%),
+        linear-gradient(to bottom, rgba(10,10,10,0) 65%, var(--black) 100%);
+      pointer-events: none;
+    }
+    .svc-hero-headline {
+      font-size: 88px;
+      font-weight: 700;
+      line-height: 1.0;
+      letter-spacing: -0.04em;
+      margin: 24px 0 26px;
+    }
+    .svc-hero-headline em { font-style: italic; color: var(--electric); }
+    .svc-hero-sub {
+      font-size: 18px;
+      line-height: 1.6;
+      color: rgba(255,255,255,0.5);
+      max-width: 560px;
+      margin-bottom: 40px;
+    }
+    .svc-hero-cta {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+    @media (max-width: 960px) {
+      #svc-hero {
+        grid-template-columns: 1fr;
+        height: auto;
+        min-height: 100vh;
+      }
+      .svc-hero-right { display: block; height: 340px; margin-top: -40px; }
+      .svc-hero-right::after { background: linear-gradient(to bottom, var(--black) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,0) 70%, var(--black) 100%); }
+      .svc-hero-left { padding: 140px 24px 40px; }
+      .svc-hero-headline { font-size: 56px; }
+    }
+
+    /* =============================================
+       STICKY SERVICES NAV
+    ============================================= */
+    #svc-nav {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: rgba(10,10,10,0.96);
+      backdrop-filter: blur(16px);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 14px 0;
+    }
+    .svc-nav-track {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    @media (max-width: 760px) {
+      .svc-nav-track {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        justify-content: flex-start;
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      .svc-nav-track::-webkit-scrollbar { display: none; }
+    }
+    .svc-nav-pill {
+      flex-shrink: 0;
+      padding: 8px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.6);
+      transition: color 0.2s, border-color 0.2s, background 0.2s;
+      white-space: nowrap;
+    }
+    .svc-nav-pill:hover { color: var(--white); border-color: rgba(39,251,107,0.4); }
+    .svc-nav-pill.active {
+      background: var(--electric);
+      color: var(--black);
+      border-color: var(--electric);
+    }
+
+    /* =============================================
+       SERVICE BLOCKS (ALTERNATING)
+    ============================================= */
+    .svc-section { scroll-margin-top: 120px; }
+    .svc-section.dark { background: var(--black); color: var(--white); }
+    .svc-section.light { background: var(--off-white); color: var(--black); }
+    .svc-section.first { padding-top: 150px; }
+
+    .svc-head { max-width: 760px; margin-bottom: 56px; }
+    .svc-section.light .svc-head .label { color: var(--green); }
+    .svc-problem {
+      font-size: 15px;
+      font-style: italic;
+      line-height: 1.5;
+      margin: 16px 0 8px;
+    }
+    .svc-section.dark .svc-problem { color: rgba(255,255,255,0.45); }
+    .svc-section.light .svc-problem { color: rgba(0,0,0,0.5); }
+    .svc-headline {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4.2vw, 56px);
+      font-weight: 700;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      word-spacing: 0.1em;
+      margin-top: 8px;
+    }
+    .svc-headline em { font-style: italic; color: var(--electric); }
+    .svc-section.light .svc-headline em { color: var(--green); }
+    .svc-section.light .hl-box { border-color: var(--green); }
+    .svc-section.light .hl-circle::after { border-color: var(--green); }
+    .svc-section.light .hl-pill { background: var(--green); color: var(--white); }
+
+    .svc-body {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: start;
+    }
+    @media (max-width: 900px) { .svc-body { grid-template-columns: 1fr; gap: 48px; } }
+
+    /* Outcomes */
+    .svc-outcomes { margin-bottom: 36px; }
+    .svc-outcomes li {
+      position: relative;
+      padding: 15px 0 15px 26px;
+      font-size: 16px;
+      line-height: 1.5;
+      font-weight: 500;
+    }
+    .svc-section.dark .svc-outcomes li { border-bottom: 1px solid rgba(255,255,255,0.08); }
+    .svc-section.light .svc-outcomes li { border-bottom: 1px solid rgba(0,0,0,0.08); }
+    .svc-outcomes li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 21px;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--electric);
+    }
+    .svc-section.light .svc-outcomes li::before { background: var(--green); }
+
+    /* Research quote */
+    .research-quote {
+      border-left: 3px solid var(--electric);
+      padding-left: 22px;
+      font-size: 19px;
+      line-height: 1.6;
+      font-style: italic;
+      margin-bottom: 36px;
+    }
+    .svc-section.dark .research-quote { color: rgba(255,255,255,0.8); }
+    .svc-section.light .research-quote { border-left-color: var(--green); color: rgba(0,0,0,0.75); }
+    .research-quote cite {
+      display: block;
+      margin-top: 12px;
+      font-style: normal;
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .svc-section.dark .research-quote cite { color: var(--electric); }
+    .svc-section.light .research-quote cite { color: var(--green); }
+
+    /* Proof block */
+    .proof-block {
+      display: flex;
+      align-items: center;
+      gap: 26px;
+      padding: 26px 30px;
+      border-radius: 8px;
+      border-left: 4px solid var(--electric);
+    }
+    .svc-section.dark .proof-block { background: rgba(255,255,255,0.04); }
+    .svc-section.light .proof-block { background: var(--white); border-left-color: var(--green); border: 1px solid rgba(0,0,0,0.06); border-left: 4px solid var(--green); }
+    .proof-num {
+      font-family: var(--font-display);
+      font-size: 60px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--electric);
+      flex-shrink: 0;
+    }
+    .svc-section.light .proof-num { color: var(--green); }
+    .proof-client {
+      font-family: var(--font-display);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    .proof-context { font-size: 14px; line-height: 1.5; }
+    .svc-section.dark .proof-context { color: rgba(255,255,255,0.5); }
+    .svc-section.light .proof-context { color: rgba(0,0,0,0.55); }
+
+    /* Mini feature cards */
+    .mini-cards { display: flex; flex-direction: column; gap: 16px; }
+    .mini-card {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 22px 24px;
+      border-radius: 8px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .svc-section.dark .mini-card { border: 1px solid rgba(255,255,255,0.1); background: rgba(255,255,255,0.02); }
+    .svc-section.light .mini-card { border: 1px solid rgba(0,0,0,0.1); background: var(--white); }
+    .svc-section.dark .mini-card:hover { border-color: rgba(39,251,107,0.35); transform: translateY(-3px); }
+    .svc-section.light .mini-card:hover { border-color: rgba(11,116,67,0.4); transform: translateY(-3px); }
+    .mini-card-icon { flex-shrink: 0; width: 30px; height: 30px; margin-top: 2px; }
+    .mini-card-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      margin-bottom: 5px;
+    }
+    .mini-card-desc { font-size: 13.5px; line-height: 1.5; }
+    .svc-section.dark .mini-card-desc { color: rgba(255,255,255,0.5); }
+    .svc-section.light .mini-card-desc { color: rgba(0,0,0,0.55); }
+
+    /* Service CTA */
+    .svc-cta { margin-top: 52px; display: flex; gap: 16px; flex-wrap: wrap; }
+
+    /* =============================================
+       SECONDARY SERVICES (LIGHT)
+    ============================================= */
+    #secondary { background: var(--off-white); color: var(--black); scroll-margin-top: 120px; }
+    .secondary-head { text-align: center; margin-bottom: 56px; }
+    .secondary-head .label { color: var(--green); }
+    .secondary-headline {
+      font-family: var(--font-display);
+      font-size: clamp(34px, 4vw, 56px);
+      font-weight: 700;
+      line-height: 1.08;
+      letter-spacing: -0.03em;
+      margin-top: 18px;
+    }
+    .secondary-headline em { font-style: italic; color: var(--green); }
+    .sec-cards {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      max-width: 980px;
+      margin: 0 auto;
+    }
+    @media (max-width: 760px) { .sec-cards { grid-template-columns: 1fr; } }
+    .sec-card {
+      background: var(--white);
+      border: 1px solid rgba(0,0,0,0.08);
+      border-radius: 10px;
+      padding: 44px 40px;
+      scroll-margin-top: 130px;
+      transition: border-color 0.3s, transform 0.3s;
+    }
+    .sec-card:hover { border-color: rgba(11,116,67,0.4); transform: translateY(-4px); }
+    .sec-card-name {
+      font-family: var(--font-display);
+      font-size: 30px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .sec-card-desc { font-size: 16px; line-height: 1.6; color: rgba(0,0,0,0.6); margin-bottom: 26px; }
+    .sec-card-list li {
+      position: relative;
+      padding: 11px 0 11px 24px;
+      font-size: 15px;
+      font-weight: 500;
+      border-top: 1px solid rgba(0,0,0,0.07);
+    }
+    .sec-card-list li::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 18px;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+    .secondary-cta { text-align: center; margin-top: 52px; }
+    .secondary-cta p { font-size: 15px; color: rgba(0,0,0,0.5); margin-bottom: 20px; }
+
+    /* =============================================
+       PHILOSOPHY (DARK)
+    ============================================= */
+    #philosophy { background: var(--black); }
+    .phil-head { margin-bottom: 64px; max-width: 720px; }
+    .phil-headline {
+      font-family: var(--font-display);
+      font-size: clamp(36px, 4vw, 60px);
+      font-weight: 700;
+      line-height: 1.06;
+      letter-spacing: -0.03em;
+      margin-top: 18px;
+    }
+    .phil-headline em { font-style: italic; color: var(--electric); }
+    .phil-cols { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px; }
+    @media (max-width: 860px) { .phil-cols { grid-template-columns: 1fr; } }
+    .phil-col {
+      position: relative;
+      padding: 48px 40px;
+      border: 1px solid rgba(255,255,255,0.06);
+      background: rgba(255,255,255,0.02);
+      overflow: hidden;
+    }
+    .phil-num {
+      position: absolute;
+      top: 14px; right: 24px;
+      font-family: var(--font-display);
+      font-size: 110px;
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: rgba(39,251,107,0.06);
+      user-select: none;
+    }
+    .phil-title {
+      position: relative;
+      font-family: var(--font-display);
+      font-size: 24px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .phil-desc { position: relative; font-size: 15px; line-height: 1.65; color: rgba(255,255,255,0.55); }
+
+    /* =============================================
+       AGGREGATE RESULTS BAR (DARK)
+    ============================================= */
+    #results-bar {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.06);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+      padding: 72px 0;
+    }
+    .results-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .result-stat { flex: 1; min-width: 150px; text-align: center; }
+    .result-num {
+      font-family: var(--font-display);
+      font-size: clamp(38px, 4vw, 58px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      color: var(--electric);
+      margin-bottom: 10px;
+    }
+    .result-lbl {
+      font-size: 13px;
+      line-height: 1.4;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.02em;
+    }
+
+    /* =============================================
+       FINAL CTA (DARK)
+    ============================================= */
+    #final-cta {
+      background: var(--black);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .final-cta-glow {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(11,116,67,0.12) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .final-cta-line {
+      width: 1px;
+      height: 80px;
+      background: linear-gradient(to bottom, transparent, var(--electric), transparent);
+      margin: 0 auto 48px;
+    }
+    .final-cta-label { margin-bottom: 24px; }
+    .final-headline {
+      font-size: clamp(44px, 5.5vw, 84px);
+      font-weight: 700;
+      letter-spacing: -0.04em;
+      line-height: 1.0;
+      margin-bottom: 28px;
+      max-width: 760px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+    .final-headline em { font-style: italic; color: var(--electric); }
+    .final-sub {
+      font-size: 18px;
+      color: rgba(255,255,255,0.5);
+      max-width: 480px;
+      margin: 0 auto 52px;
+      line-height: 1.6;
+    }
+    .final-cta-buttons {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    /* =============================================
+       FOOTER (DARK)
+    ============================================= */
+    #footer {
+      background: #060606;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 72px 0 40px;
+    }
+    .footer-top {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr 1fr;
+      gap: 64px;
+      margin-bottom: 64px;
+    }
+    @media (max-width: 900px) { .footer-top { grid-template-columns: 1fr 1fr; gap: 40px; } }
+    @media (max-width: 560px) { .footer-top { grid-template-columns: 1fr; } }
+    .footer-logo { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
+    .footer-logo img { height: 32px; border-radius: 8px; }
+    .footer-logo-text {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+    .footer-tagline {
+      font-size: 14px;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.6;
+      max-width: 260px;
+      margin-bottom: 28px;
+    }
+    .footer-social { display: flex; gap: 12px; }
+    .footer-social a {
+      width: 36px; height: 36px;
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .footer-social a:hover { border-color: var(--electric); background: rgba(39,251,107,0.06); }
+    .footer-col-title {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.4);
+      margin-bottom: 20px;
+    }
+    .footer-col-links { display: flex; flex-direction: column; gap: 12px; }
+    .footer-col-links a { font-size: 14px; color: rgba(255,255,255,0.6); transition: color 0.2s; }
+    .footer-col-links a:hover { color: var(--white); }
+    .footer-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding-top: 32px;
+    }
+    .footer-copy { font-size: 13px; color: rgba(255,255,255,0.25); }
+    .footer-bottom-links { display: flex; gap: 24px; }
+    .footer-bottom-links a { font-size: 13px; color: rgba(255,255,255,0.25); transition: color 0.2s; }
+    .footer-bottom-links a:hover { color: rgba(255,255,255,0.6); }
+
+    /* =============================================
+       STICKY WHATSAPP BUTTON
+    ============================================= */
+    #sticky-wa {
+      position: fixed;
+      bottom: 32px; right: 32px;
+      z-index: 990;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--green);
+      color: var(--white);
+      padding: 14px 22px 14px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      box-shadow: 0 8px 32px rgba(11,116,67,0.35);
+      transition: transform 0.25s var(--ease-out), box-shadow 0.25s;
+      cursor: pointer;
+    }
+    #sticky-wa:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 40px rgba(11,116,67,0.45);
+    }
+    #sticky-wa svg { flex-shrink: 0; }
+    @media (max-width: 600px) {
+      #sticky-wa { bottom: 20px; right: 20px; padding: 14px; border-radius: 50%; }
+      #sticky-wa .wa-text { display: none; }
+    }
+  </style>
+  <link rel="stylesheet" href="footer.css" />
+  <link rel="stylesheet" href="type.css" />
+</head>
+<body>
+
+<!-- Custom cursor ring -->
+<div id="cursor-ring"></div>
+
+<!-- =============================================
+     NAVBAR
+============================================= -->
+<nav id="navbar">
+  <div class="container">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="logo-footer.png" alt="Standout Media" onerror="this.style.display='none'" />
+        <span class="nav-logo-text">Standout Media</span>
+      </a>
+      <ul class="nav-links">
+        <li><a href="services.html" class="active">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+        <li><a href="#footer">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="https://wa.me/918270340306" class="nav-whatsapp" target="_blank" rel="noopener">
+          <svg width="16" height="16" fill="none" viewBox="0 0 24 24"><path fill="#fff" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.52 3.66 1.43 5.18L2 22l4.96-1.4A9.957 9.957 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2Zm0 18a7.94 7.94 0 0 1-4.04-1.1l-.29-.17-3.02.85.87-2.95-.19-.3A7.96 7.96 0 0 1 4 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8Zm4.4-5.97c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.01-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.09 3.62.57.25 1.02.4 1.37.51.57.18 1.09.15 1.5.09.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/></svg>
+          <span>Let's Talk on WhatsApp</span>
+        </a>
+        <div class="nav-hamburger" id="hamburger" role="button" aria-label="Menu">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<!-- =============================================
+     HERO
+============================================= -->
+<section id="svc-hero">
+  <div class="svc-hero-left">
+    <span class="label reveal">What We Provide</span>
+    <h1 class="svc-hero-headline display reveal reveal-delay-1">
+      6 Services to Make You<br><em>Impossible to Ignore.</em>
+    </h1>
+    <p class="svc-hero-sub reveal reveal-delay-2">
+      From personal authority to paid growth. Everything a founder needs to be seen, trusted, and chosen.
+    </p>
+    <div class="svc-hero-cta reveal reveal-delay-3">
+      <a href="https://wa.me/918270340306" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path fill="#fff" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.52 3.66 1.43 5.18L2 22l4.96-1.4A9.957 9.957 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2Z"/></svg>
+        Let's Talk on WhatsApp
+      </a>
+      <a href="https://calendar.app.google/UeNvLahmQsVAirnE8" class="btn btn-outline" target="_blank" rel="noopener">
+        Book a Free Strategy Call
+      </a>
+    </div>
+  </div>
+  <div class="svc-hero-right">
+    <img src="hero-services.png" alt="Standout Media — Six Services" />
+  </div>
+</section>
+
+<!-- =============================================
+     STICKY SERVICES NAV
+============================================= -->
+<nav id="svc-nav" aria-label="Services">
+  <div class="container">
+    <div class="svc-nav-track">
+      <a href="#s-branding" class="svc-nav-pill">Personal Branding</a>
+      <a href="#s-performance" class="svc-nav-pill">Performance Marketing</a>
+      <a href="#s-social" class="svc-nav-pill">Social Media</a>
+      <a href="#s-video" class="svc-nav-pill">Video Editing</a>
+      <a href="#s-web" class="svc-nav-pill">Web Design</a>
+      <a href="#s-seo" class="svc-nav-pill">SEO</a>
+    </div>
+  </div>
+</nav>
+
+<!-- =============================================
+     SERVICE 1 — PERSONAL BRANDING (LIGHT)
+============================================= -->
+<section id="s-branding" class="svc-section light section-pad first" data-spy>
+  <div class="container">
+    <div class="svc-head">
+      <span class="label reveal">Personal Branding</span>
+      <p class="svc-problem reveal reveal-delay-1">Personal brand is the decade's greatest leverage. The ones who use it, win.</p>
+      <h2 class="svc-headline reveal reveal-delay-1">
+        Build Authority That<br><em>Attracts</em> <span class="hl-circle">Premium</span> Clients.
+      </h2>
+    </div>
+
+    <div class="svc-body">
+      <div>
+        <ul class="svc-outcomes">
+          <li class="reveal">Founders who Google you find a story worth trusting</li>
+          <li class="reveal reveal-delay-1">Inbound leads from people who already believe in you</li>
+          <li class="reveal reveal-delay-2">Premium positioning that lets you charge what you're worth</li>
+        </ul>
+        <blockquote class="research-quote reveal">
+          92% of consumers trust individuals over brands.
+          <cite>Nielsen Global Survey</cite>
+        </blockquote>
+      </div>
+
+      <div class="mini-cards">
+        <div class="mini-card reveal">
+          <svg class="mini-card-icon" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="11" stroke="#0B7443" stroke-width="1.6"/><path d="M10 16l3.5 3.5L21 11" stroke="#0B7443" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <div class="mini-card-title">Brand Strategy</div>
+            <div class="mini-card-desc">The positioning and narrative that makes you the obvious choice.</div>
+          </div>
+        </div>
+        <div class="mini-card reveal reveal-delay-1">
+          <svg class="mini-card-icon" viewBox="0 0 30 30" fill="none"><path d="M5 22V8M12 22V4M19 22v-9M26 22V11" stroke="#0B7443" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div>
+            <div class="mini-card-title">Content Direction</div>
+            <div class="mini-card-desc">A clear content system built around your voice and expertise.</div>
+          </div>
+        </div>
+        <div class="mini-card reveal reveal-delay-2">
+          <svg class="mini-card-icon" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="11" r="6" stroke="#0B7443" stroke-width="1.6"/><path d="M6 26c0-5 4-8 9-8s9 3 9 8" stroke="#0B7443" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div>
+            <div class="mini-card-title">Platform Positioning</div>
+            <div class="mini-card-desc">Show up the right way on the platforms your buyers actually use.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-cta reveal">
+      <a href="https://wa.me/918270340306" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path fill="#fff" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.52 3.66 1.43 5.18L2 22l4.96-1.4A9.957 9.957 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2Z"/></svg>
+        Let's Talk on WhatsApp
+      </a>
+      <a href="https://calendar.app.google/UeNvLahmQsVAirnE8" class="btn btn-outline on-light" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SERVICE 2 — PERFORMANCE MARKETING (DARK)
+============================================= -->
+<section id="s-performance" class="svc-section dark section-pad" data-spy>
+  <div class="container">
+    <div class="svc-head">
+      <span class="label reveal">Performance Marketing</span>
+      <p class="svc-problem reveal reveal-delay-1">Running ads but burning budget with nothing to show for it?</p>
+      <h2 class="svc-headline reveal reveal-delay-1">
+        Every <span class="hl-box">Rupee</span> Spent<br>Should <em>Come Back Bigger.</em>
+      </h2>
+    </div>
+
+    <div class="svc-body">
+      <div>
+        <ul class="svc-outcomes">
+          <li class="reveal">Campaigns built around conversion, not just reach</li>
+          <li class="reveal reveal-delay-1">Cost per lead that makes your CFO smile</li>
+          <li class="reveal reveal-delay-2">Audiences that actually buy, not just scroll</li>
+        </ul>
+        <blockquote class="research-quote reveal">
+          Businesses that use data-driven marketing are 6x more likely to be profitable year-over-year.
+          <cite>Forbes</cite>
+        </blockquote>
+      </div>
+
+      <div class="mini-cards">
+        <div class="mini-card reveal">
+          <svg class="mini-card-icon" viewBox="0 0 30 30" fill="none"><path d="M4 24l7-8 5 4 5-9 5 13" stroke="#27fb6b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="26" cy="7" r="3" stroke="#27fb6b" stroke-width="1.6"/></svg>
+          <div>
+            <div class="mini-card-title">Paid Ads Strategy</div>
+            <div class="mini-card-desc">Full-funnel campaigns engineered for return, not vanity reach.</div>
+          </div>
+        </div>
+        <div class="mini-card reveal reveal-delay-1">
+          <svg class="mini-card-icon" viewBox="0 0 30 30" fill="none"><circle cx="15" cy="15" r="11" stroke="#27fb6b" stroke-width="1.6"/><circle cx="15" cy="15" r="6" stroke="#27fb6b" stroke-width="1.6"/><circle cx="15" cy="15" r="1.6" fill="#27fb6b"/></svg>
+          <div>
+            <div class="mini-card-title">Audience Targeting</div>
+            <div class="mini-card-desc">Reach the exact buyers who are ready to take action.</div>
+          </div>
+        </div>
+        <div class="mini-card reveal reveal-delay-2">
+          <svg class="mini-card-icon" viewBox="0 0 30 30" fill="none"><path d="M15 4v4M15 22v4M4 15h4M22 15h4" stroke="#27fb6b" stroke-width="1.6" stroke-linecap="round"/><circle cx="15" cy="15" r="6" stroke="#27fb6b" stroke-width="1.6"/></svg>
+          <div>
+            <div class="mini-card-title">Campaign Optimisation</div>
+            <div class="mini-card-desc">Continuous testing that drives cost per lead down over time.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-cta reveal">
+      <a href="https://wa.me/918270340306" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path fill="#fff" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.52 3.66 1.43 5.18L2 22l4.96-1.4A9.957 9.957 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2Z"/></svg>
+        Let's Talk on WhatsApp
+      </a>
+      <a href="https://calendar.app.google/UeNvLahmQsVAirnE8" class="btn btn-outline" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SERVICE 3 — SOCIAL MEDIA MANAGEMENT (LIGHT)
+============================================= -->
+<section id="s-social" class="svc-section light section-pad" data-spy>
+  <div class="container">
+    <div class="svc-head">
+      <span class="label reveal">Social Media Management</span>
+      <p class="svc-problem reveal reveal-delay-1">Posting consistently but your growth has flatlined?</p>
+      <h2 class="svc-headline reveal reveal-delay-1">
+        A Social Presence That<br><em>Builds</em> While You <span class="hl-pill">Work.</span>
+      </h2>
+    </div>
+
+    <div class="svc-body">
+      <div>
+        <ul class="svc-outcomes">
+          <li class="reveal">Content strategy built around your audience, not trends</li>
+          <li class="reveal reveal-delay-1">Consistent posting that compounds over time</li>
+          <li class="reveal reveal-delay-2">Brand voice that sounds like you, not a marketing agency</li>
+        </ul>
+        <blockquote class="research-quote reveal">
+          Consistent brand presentation across platforms increases revenue by up to 23%.
+          <cite>Lucidpress</cite>
+        </blockquote>
+      </div>
+
+      <div class="mini-cards">
+        <div class="mini-card reveal">
+          <svg class="mini-card-icon" viewBox="0 0 30 30" fill="none"><rect x="5" y="5" width="20" height="20" rx="4" stroke="#0B7443" stroke-width="1.6"/><path d="M5 12h20" stroke="#0B7443" stroke-width="1.6"/><circle cx="9" cy="8.5" r="1" fill="#0B7443"/><circle cx="13" cy="8.5" r="1" fill="#0B7443"/></svg>
+          <div>
+            <div class="mini-card-title">Content Strategy</div>
+            <div class="mini-card-desc">A monthly plan that turns followers into a real audience.</div>
+          </div>
+        </div>
+        <div class="mini-card reveal reveal-delay-1">
+          <svg class="mini-card-icon" viewBox="0 0 30 30" fill="none"><rect x="5" y="6" width="20" height="19" rx="3" stroke="#0B7443" stroke-width="1.6"/><path d="M5 11h20M10 4v4M20 4v4" stroke="#0B7443" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div>
+            <div class="mini-card-title">Scheduling &amp; Posting</div>
+            <div class="mini-card-desc">We handle the calendar and the posting so you never miss a beat.</div>
+          </div>
+        </div>
+        <div class="mini-card reveal reveal-delay-2">
+          <svg class="mini-card-icon" viewBox="0 0 30 30" fill="none"><path d="M6 20V12a9 9 0 0 1 18 0v8" stroke="#0B7443" stroke-width="1.6" stroke-linecap="round"/><rect x="4" y="18" width="5" height="7" rx="2" stroke="#0B7443" stroke-width="1.6"/><rect x="21" y="18" width="5" height="7" rx="2" stroke="#0B7443" stroke-width="1.6"/></svg>
+          <div>
+            <div class="mini-card-title">Brand Voice Development</div>
+            <div class="mini-card-desc">A tone of voice that is unmistakably, authentically yours.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-cta reveal">
+      <a href="https://wa.me/918270340306" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path fill="#fff" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.52 3.66 1.43 5.18L2 22l4.96-1.4A9.957 9.957 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2Z"/></svg>
+        Let's Talk on WhatsApp
+      </a>
+      <a href="https://calendar.app.google/UeNvLahmQsVAirnE8" class="btn btn-outline on-light" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SERVICE 4 — VIDEO EDITING (DARK)
+============================================= -->
+<section id="s-video" class="svc-section dark section-pad" data-spy>
+  <div class="container">
+    <div class="svc-head">
+      <span class="label reveal">Video Editing</span>
+      <p class="svc-problem reveal reveal-delay-1">Great footage sitting on your hard drive because editing takes forever?</p>
+      <h2 class="svc-headline reveal reveal-delay-1">
+        Raw Footage In.<br><em>Viral-Ready</em> Content <span class="hl-box">Out.</span>
+      </h2>
+    </div>
+
+    <div class="svc-body">
+      <div>
+        <ul class="svc-outcomes">
+          <li class="reveal">Shorts and reels edited for watch time and retention</li>
+          <li class="reveal reveal-delay-1">Hooks that stop the scroll in the first 2 seconds</li>
+          <li class="reveal reveal-delay-2">Platform-native formats for Instagram, YouTube, LinkedIn</li>
+        </ul>
+        <blockquote class="research-quote reveal">
+          Short-form video delivers the highest ROI of any social media content format.
+          <cite>HubSpot 2024</cite>
+        </blockquote>
+      </div>
+
+      <div class="mini-cards">
+        <div class="mini-card reveal">
+          <svg class="mini-card-icon" viewBox="0 0 30 30" fill="none"><rect x="5" y="7" width="20" height="16" rx="3" stroke="#27fb6b" stroke-width="1.6"/><path d="M13 12l5 3-5 3v-6Z" fill="#27fb6b"/></svg>
+          <div>
+            <div class="mini-card-title">Short-Form Editing</div>
+            <div class="mini-card-desc">Reels and shorts cut for maximum retention and shares.</div>
+          </div>
+        </div>
+        <div class="mini-card reveal reveal-delay-1">
+          <svg class="mini-card-icon" viewBox="0 0 30 30" fill="none"><rect x="5" y="6" width="20" height="18" rx="3" stroke="#27fb6b" stroke-width="1.6"/><circle cx="11" cy="12" r="2" stroke="#27fb6b" stroke-width="1.6"/><path d="M6 22l6-6 4 4 4-5 4 4" stroke="#27fb6b" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div>
+            <div class="mini-card-title">Podcast Editing</div>
+            <div class="mini-card-desc">Full podcast episodes edited for flow, pacing, and binge-worthy watchability.</div>
+          </div>
+        </div>
+        <div class="mini-card reveal reveal-delay-2">
+          <svg class="mini-card-icon" viewBox="0 0 30 30" fill="none"><rect x="4" y="8" width="22" height="14" rx="3" stroke="#27fb6b" stroke-width="1.6"/><path d="M8 14h6M8 18h10" stroke="#27fb6b" stroke-width="1.6" stroke-linecap="round"/></svg>
+          <div>
+            <div class="mini-card-title">Podcast Clipping</div>
+            <div class="mini-card-desc">Your best moments cut into short-form gold — ready to flood every platform.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="svc-cta reveal">
+      <a href="https://wa.me/918270340306" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path fill="#fff" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.52 3.66 1.43 5.18L2 22l4.96-1.4A9.957 9.957 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2Z"/></svg>
+        Let's Talk on WhatsApp
+      </a>
+      <a href="https://calendar.app.google/UeNvLahmQsVAirnE8" class="btn btn-outline" target="_blank" rel="noopener">Book a Free Strategy Call</a>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     SECONDARY SERVICES (LIGHT)
+============================================= -->
+<section id="secondary" class="section-pad">
+  <div class="container">
+    <div class="secondary-head">
+      <span class="label reveal">Also Available</span>
+      <h2 class="secondary-headline reveal reveal-delay-1">
+        Two More Ways We<br>Can <em>Support</em> Your Growth.
+      </h2>
+    </div>
+
+    <div class="sec-cards">
+      <div id="s-web" class="sec-card reveal" data-spy>
+        <h3 class="sec-card-name">Web Design</h3>
+        <p class="sec-card-desc">A website that converts visitors into clients — built fast, built right.</p>
+        <ul class="sec-card-list">
+          <li>Landing pages</li>
+          <li>Portfolio sites</li>
+          <li>Mobile-first responsive design</li>
+        </ul>
+      </div>
+
+      <div id="s-seo" class="sec-card reveal reveal-delay-1" data-spy>
+        <h3 class="sec-card-name">SEO</h3>
+        <p class="sec-card-desc">Get found by the founders and clients who are already searching for you.</p>
+        <ul class="sec-card-list">
+          <li>On-page optimisation</li>
+          <li>Keyword strategy</li>
+          <li>Content SEO</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="secondary-cta reveal">
+      <p>Interested? Let's talk.</p>
+      <a href="https://wa.me/918270340306" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path fill="#fff" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.52 3.66 1.43 5.18L2 22l4.96-1.4A9.957 9.957 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2Z"/></svg>
+        Let's Talk on WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     WHY STANDOUT MEDIA — PHILOSOPHY (DARK)
+============================================= -->
+<section id="philosophy" class="section-pad">
+  <div class="container">
+    <div class="phil-head">
+      <span class="label reveal">Our Philosophy</span>
+      <h2 class="phil-headline reveal reveal-delay-1">
+        We Don't<br>Put You in a Box.<br><em>We Build Around You.</em>
+      </h2>
+    </div>
+
+    <div class="phil-cols">
+      <div class="phil-col reveal">
+        <span class="phil-num">01</span>
+        <h3 class="phil-title">You First</h3>
+        <p class="phil-desc">Every strategy starts with your story, your audience, your goals. Not a copy-paste playbook.</p>
+      </div>
+      <div class="phil-col reveal reveal-delay-1">
+        <span class="phil-num">02</span>
+        <h3 class="phil-title">Results Only</h3>
+        <p class="phil-desc">We measure success in leads, followers, revenue — not likes and impressions.</p>
+      </div>
+      <div class="phil-col reveal reveal-delay-2">
+        <span class="phil-num">03</span>
+        <h3 class="phil-title">Long Game</h3>
+        <p class="phil-desc">We build authority that compounds. Not campaigns that expire.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     FINAL CTA (DARK)
+============================================= -->
+<section id="final-cta" class="section-pad">
+  <div class="final-cta-glow"></div>
+  <div class="container" style="position: relative; z-index: 2;">
+    <div class="final-cta-line"></div>
+    <div class="final-cta-label">
+      <span class="label reveal">Your Move</span>
+    </div>
+    <h2 class="final-headline display reveal reveal-delay-1">
+      Ready to Be the Founder<br>Everyone <em>Talks About?</em>
+    </h2>
+    <p class="final-sub reveal reveal-delay-2">
+      One conversation. That's all it takes to start.
+    </p>
+    <div class="final-cta-buttons reveal reveal-delay-3">
+      <a href="https://wa.me/918270340306" class="btn btn-primary" target="_blank" rel="noopener">
+        <svg width="18" height="18" fill="none" viewBox="0 0 24 24"><path fill="#fff" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.52 3.66 1.43 5.18L2 22l4.96-1.4A9.957 9.957 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2Z"/></svg>
+        Let's Talk on WhatsApp
+      </a>
+      <a href="https://calendar.app.google/UeNvLahmQsVAirnE8" class="btn btn-outline" target="_blank" rel="noopener">
+        Book a Free Strategy Call
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- =============================================
+     FOOTER
+============================================= -->
+<footer id="footer" class="sm-foot">
+  <div class="sm-wrap">
+    <div class="sm-foot-in">
+      <div>
+        <div class="sm-foot-brand"><img src="logo-footer.png" alt="Standout Media" /><span>Standout Media</span></div>
+        <p>Stand Out. Be Known. Lead Your Industry. Built for founders who refuse to blend in.</p>
+      </div>
+      <div><h4>Pages</h4><ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="portfolio.html">Portfolio</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul></div>
+      <div><h4>Talk to us</h4><ul>
+        <li><a href="https://wa.me/918270340306" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="mailto:standoutmedia.branding@gmail.com">standoutmedia.branding@gmail.com</a></li>
+        <li><a href="tel:+918270340306">8270340306 / 8056565036</a></li>
+      </ul></div>
+    </div>
+    <div class="sm-copy">Copyright 2026 Standout Media. All rights reserved.</div>
+  </div>
+  <i class="sm-fgrid"></i>
+  <div class="sm-foot-mark" aria-hidden="true">STANDOUT</div>
+</footer>
+
+<!-- =============================================
+     STICKY WHATSAPP BUTTON
+============================================= -->
+<a href="https://wa.me/918270340306" id="sticky-wa" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">
+  <svg width="22" height="22" fill="none" viewBox="0 0 24 24">
+    <path fill="#fff" d="M12 2C6.477 2 2 6.477 2 12c0 1.89.52 3.66 1.43 5.18L2 22l4.96-1.4A9.957 9.957 0 0 0 12 22c5.523 0 10-4.477 10-10S17.523 2 12 2Zm0 18a7.94 7.94 0 0 1-4.04-1.1l-.29-.17-3.02.85.87-2.95-.19-.3A7.96 7.96 0 0 1 4 12c0-4.418 3.582-8 8-8s8 3.582 8 8-3.582 8-8 8Zm4.4-5.97c-.24-.12-1.42-.7-1.64-.78-.22-.08-.38-.12-.54.12-.16.24-.62.78-.76.94-.14.16-.28.18-.52.06-.24-.12-1.01-.37-1.92-1.18-.71-.63-1.19-1.41-1.33-1.65-.14-.24-.01-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.3-.74-1.78-.2-.46-.4-.4-.54-.41h-.46c-.16 0-.42.06-.64.3-.22.24-.84.82-.84 2s.86 2.32.98 2.48c.12.16 1.69 2.58 4.09 3.62.57.25 1.02.4 1.37.51.57.18 1.09.15 1.5.09.46-.07 1.42-.58 1.62-1.14.2-.56.2-1.04.14-1.14-.06-.1-.22-.16-.46-.28Z"/>
+  </svg>
+  <span class="wa-text">WhatsApp Us</span>
+</a>
+
+<!-- =============================================
+     JAVASCRIPT
+============================================= -->
+<script>
+  // ---- Custom Cursor ----
+  const ring = document.getElementById('cursor-ring');
+  let mouseX = 0, mouseY = 0;
+  let ringX = 0, ringY = 0;
+
+  document.addEventListener('mousemove', e => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+  });
+
+  function animateCursor() {
+    ringX += (mouseX - ringX) * 0.12;
+    ringY += (mouseY - ringY) * 0.12;
+    if (ring) {
+      ring.style.left = ringX + 'px';
+      ring.style.top = ringY + 'px';
+    }
+    requestAnimationFrame(animateCursor);
+  }
+  animateCursor();
+
+  if (ring) {
+    document.querySelectorAll('a, button, .btn, .mini-card, .sec-card, .svc-nav-pill, #sticky-wa').forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-green'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-green'));
+    });
+  }
+
+  // ---- Navbar scroll effect ----
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 60) navbar.classList.add('scrolled');
+    else navbar.classList.remove('scrolled');
+  }, { passive: true });
+
+  // ---- Intersection Observer for reveal animations ----
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  revealEls.forEach(el => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      el.classList.add('visible');
+    } else {
+      observer.observe(el);
+    }
+  });
+
+  // ---- Sticky services nav: active state on scroll ----
+  const pills = document.querySelectorAll('.svc-nav-pill');
+  const spyTargets = document.querySelectorAll('[data-spy]');
+  if (pills.length) pills[0].classList.add('active');
+  const spyObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        pills.forEach(p => p.classList.toggle('active', p.getAttribute('href') === '#' + id));
+      }
+    });
+  }, { rootMargin: '-25% 0px -60% 0px', threshold: 0 });
+  spyTargets.forEach(t => spyObserver.observe(t));
+
+  // ---- Pill click: set active immediately ----
+  pills.forEach(p => {
+    p.addEventListener('click', () => {
+      pills.forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+    });
+  });
+</script>
+</body>
+</html>
