@@ -1,0 +1,40 @@
+/* Mobile menu: hamburger opens a full-width panel under the bar */
+.nav-logo img { height: 42px; }
+
+.nav-hamburger { position: relative; z-index: 2; }
+.nav-hamburger span { transform-origin: center; }
+.nav-open .nav-hamburger span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-open .nav-hamburger span:nth-child(2) { opacity: 0; }
+.nav-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+@media (max-width: 900px) {
+  #navbar .nav-inner { position: static; }
+  .nav-open#navbar { background: rgba(10,10,10,.98); backdrop-filter: blur(16px); }
+  #navbar .nav-links {
+    display: flex; flex-direction: column; align-items: stretch; gap: 0;
+    position: absolute; top: 100%; left: 0; right: 0;
+    padding: 8px 24px 28px; background: rgba(10,10,10,.98); backdrop-filter: blur(16px);
+    border-top: 1px solid rgba(255,255,255,.08); box-shadow: 0 30px 50px -20px rgba(0,0,0,.8);
+    max-height: 0; overflow: hidden; opacity: 0; visibility: hidden; padding-top: 0; padding-bottom: 0;
+    transition: max-height .45s var(--ease-out), opacity .3s, visibility 0s .45s, padding .3s;
+  }
+  .nav-open#navbar .nav-links { max-height: 80vh; opacity: 1; visibility: visible; padding-top: 8px; padding-bottom: 28px; transition: max-height .45s var(--ease-out), opacity .3s, visibility 0s, padding .3s; }
+  #navbar .nav-links li { border-bottom: 1px solid rgba(255,255,255,.07); }
+  #navbar .nav-links a { display: block; padding: 18px 0; font-size: 15px; letter-spacing: .1em; color: rgba(255,255,255,.85); }
+  #navbar .nav-links a.active { color: var(--electric); }
+  #navbar .nav-links li.nav-book { border: 0; margin-top: 22px; }
+  #navbar .nav-links li.nav-book a { text-align: center; padding: 16px; border: 1px solid var(--electric); border-radius: 4px; color: var(--electric); font-weight: 600; }
+}
+@media (min-width: 901px) { .nav-links li.nav-book, .nav-links li.nav-home { display: none; } }
+@media (prefers-reduced-motion: reduce) { #navbar .nav-links, .nav-hamburger span { transition: none !important; } }
+
+/* phones: keep logo, wordmark, WhatsApp and menu on one row */
+@media (max-width: 600px) {
+  .nav-logo img { height: 38px; }
+  #navbar .container { padding-right: 18px; }
+  #navbar .nav-inner { gap: 10px; }
+  .nav-logo { gap: 8px; }
+  .nav-cta { gap: 10px; }
+}
+/* solid panel */
+@media (max-width: 900px) { #navbar .nav-links, .nav-open#navbar { background: #0A0A0A; } }
