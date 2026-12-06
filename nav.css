@@ -38,3 +38,16 @@
 }
 /* solid panel */
 @media (max-width: 900px) { #navbar .nav-links, .nav-open#navbar { background: #0A0A0A; } }
+
+/* phones and touch screens: no custom cursor ring */
+@media (max-width: 900px), (hover: none), (pointer: coarse) {
+  #cursor-ring, #cursor-dot { display: none !important; }
+  html, body, a, button, .btn { cursor: auto; }
+}
+
+/* "why" cards: let the title wrap naturally on small screens instead of using the forced line break */
+@media (max-width: 900px) {
+  .why-card-title br { display: none; }
+  .why-card-title { text-wrap: balance; }
+}
+@media (max-width: 600px) { .why-card { padding: 44px 30px; } .why-card-title { font-size: 27px; } }
