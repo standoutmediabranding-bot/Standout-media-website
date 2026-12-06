@@ -385,10 +385,11 @@
         height: auto;
         min-height: 100vh;
       }
-      .port-hero-right { display: none; }
+      .port-hero-right { display: block; height: 340px; margin-top: -40px; }
+      .port-hero-right::after { background: linear-gradient(to bottom, var(--black) 0%, rgba(10,10,10,0) 30%, rgba(10,10,10,0) 70%, var(--black) 100%); }
       .port-hero-left {
         max-width: 100%;
-        padding: 180px 24px 100px;
+        padding: 140px 24px 40px;
       }
       .port-hero-headline { font-size: 56px; }
     }
