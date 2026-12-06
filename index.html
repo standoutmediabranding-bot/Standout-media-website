@@ -6,6 +6,7 @@
   <title>Standout Media — Stand Out. Be Known. Lead Your Industry.</title>
   <meta name="description" content="Personal branding for Tamil founders who want to be impossible to ignore. Build authority. Attract premium clients. Lead your industry." />
   <link rel="icon" href="logo-footer.png" />
+  <link rel="preload" as="image" href="hero-visual.webp" fetchpriority="high" />
   <meta name="theme-color" content="#0A0A0A" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Standout Media" />
@@ -23,6 +24,8 @@
   <!-- Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
   <link href="https://api.fontshare.com/v2/css?f[]=clash-display@400,500,600,700&display=swap" rel="stylesheet" />
 
@@ -1290,9 +1293,9 @@
   <!-- Image panel: absolutely fills right half, bleeds edge-to-edge -->
   <div class="hero-img-panel">
     <img
-      src="hero-visual.jpg.png"
+      src="hero-visual.webp"
       alt="One founder standing out from the crowd"
-      class="hero-img"
+      class="hero-img" fetchpriority="high" decoding="async"
     />
   </div>
 
@@ -1790,7 +1793,7 @@
       <!-- Card 1 -->
       <div class="portfolio-card reveal">
         <div class="portfolio-photo-wrap">
-          <img src="client-epaphra.jpg.jpg" alt="Epaphra" class="portfolio-client-photo" onerror="this.style.background='rgba(255,255,255,0.06)';this.removeAttribute('src')">
+          <img loading="lazy" decoding="async" src="client-epaphra.jpg.jpg" alt="Epaphra" class="portfolio-client-photo" onerror="this.style.background='rgba(255,255,255,0.06)';this.removeAttribute('src')">
         </div>
         <div class="portfolio-card-body">
           <span class="portfolio-tag">Video Editing</span>
@@ -1803,7 +1806,7 @@
       <!-- Card 2 -->
       <div class="portfolio-card reveal reveal-delay-1">
         <div class="portfolio-photo-wrap">
-          <img src="client-divya.jpg.jpg" alt="Divya" class="portfolio-client-photo" onerror="this.style.background='rgba(255,255,255,0.06)';this.removeAttribute('src')">
+          <img loading="lazy" decoding="async" src="client-divya.jpg.jpg" alt="Divya" class="portfolio-client-photo" onerror="this.style.background='rgba(255,255,255,0.06)';this.removeAttribute('src')">
         </div>
         <div class="portfolio-card-body">
           <span class="portfolio-tag">Video Editing</span>
@@ -1816,7 +1819,7 @@
       <!-- Card 3 -->
       <div class="portfolio-card reveal reveal-delay-2">
         <div class="portfolio-photo-wrap">
-          <img src="clients/christel-logo.jpg" alt="Christell Clinic" class="portfolio-client-photo" style="object-fit:contain;padding:5px;background:#fff" onerror="this.style.background='rgba(255,255,255,0.06)';this.removeAttribute('src')">
+          <img loading="lazy" decoding="async" src="clients/christel-logo.jpg" alt="Christell Clinic" class="portfolio-client-photo" style="object-fit:contain;padding:5px;background:#fff" onerror="this.style.background='rgba(255,255,255,0.06)';this.removeAttribute('src')">
         </div>
         <div class="portfolio-card-body">
           <span class="portfolio-tag">Performance Marketing</span>
@@ -1918,7 +1921,7 @@
   <div class="sm-wrap">
     <div class="sm-foot-in">
       <div>
-        <div class="sm-foot-brand"><img src="logo-footer.png" alt="Standout Media" /><span>Standout Media</span></div>
+        <div class="sm-foot-brand"><img loading="lazy" src="logo-footer.png" alt="Standout Media" /><span>Standout Media</span></div>
         <p>Stand Out. Be Known. Lead Your Industry. Built for founders who refuse to blend in.</p>
       </div>
       <div><h4>Pages</h4><ul>

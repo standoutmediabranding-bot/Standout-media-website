@@ -31,3 +31,4 @@
 @media (max-width: 700px) { .sm-foot-in { grid-template-columns: 1fr 1fr; } .sm-foot-in > div:first-child { grid-column: span 2; } .sm-foot-mark { font-size: 17vw; } }
 @media (max-width: 420px) { .sm-foot-brand span { font-size: 14px; letter-spacing: .1em; } }
 @media (prefers-reduced-motion: reduce) { .sm-fgrid { animation: none; } }
+@media (max-width: 700px) { .sm-foot ul { gap: 2px; } .sm-foot ul a { padding: 10px 0; } }

@@ -34,7 +34,7 @@ const CLIENTS = [
   { layout: 'case', tone: 'green', label: 'Video Editing',
     title: 'From zero to 25K followers in 30&nbsp;days',
     desc: 'Divya started with nothing. We edited every video for the scroll and her page grew fast.',
-    ig: 'https://www.instagram.com/divya.drg/', shot: 'clients/divya-profile.jpg',
+    ig: 'https://www.instagram.com/divya.drg/', shot: 'clients/divya-profile.webp',
     stats: [{ n: '25K', t: 'followers in 30 days' }, { n: '50M+', t: 'views' }],
     videos: [{ url: 'https://youtube.com/shorts/fQPg3L5La9o', title: 'Divya reel 01', result: '' }, { url: 'https://youtube.com/shorts/nU8MHfI0Ruc', title: 'Divya reel 02', result: '' }] },
 
