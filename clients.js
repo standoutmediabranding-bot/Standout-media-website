@@ -78,9 +78,9 @@ const CLIENTS = [
 
   { layout: 'case', tone: 'green', label: 'Performance Marketing',
     title: '3x more&nbsp;conversions',
-    desc: 'Christell Clinic&rsquo;s conversion rate went from 15% to 45% with just $38 in ad spend.',
+    desc: 'Christell Clinic&rsquo;s conversion rate went from 15% to 45% with just $300 in ad spend.',
     ig: 'https://www.instagram.com/christellskin/', shot: 'clients/christel-profile.webp',
-    stats: [{ n: '3x', t: 'conversion rate, 15% to 45%' }, { n: '$38', t: 'ad spend' }],
+    stats: [{ n: '3x', t: 'conversion rate, 15% to 45%' }, { n: '$300', t: 'ad spend' }],
     videos: [{ url: 'https://youtube.com/shorts/qCzSVi_5uLs', title: 'Christell Clinic ad 01', result: '' }, { url: 'https://youtube.com/shorts/dMGP8rhrZr8', title: 'Christell Clinic ad 02', result: '' }] }
 ];
 
